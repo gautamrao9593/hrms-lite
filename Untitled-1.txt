@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> AI Fitness | Sports Training Videos & Drills</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: var(--dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .hero {
+            background: url('https://images.unsplash.com/photo-1547347298-4074fc3086f0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            border: 2px solid var(--accent);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .sports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .sport-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .sport-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .sport-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .sport-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .sport-card:hover .sport-img img {
+            transform: scale(1.1);
+        }
+        
+        .sport-content {
+            padding: 1.5rem;
+        }
+        
+        .sport-content h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .sport-content p {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+        
+        /* Drill Section Styles */
+        .drill-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .drill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .drill-header h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .drill-download {
+            display: flex;
+            align-items: center;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .drill-download i {
+            margin-right: 0.5rem;
+        }
+        
+        .drill-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .drill-video {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .drill-video iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .drill-steps {
+            padding: 1rem;
+        }
+        
+        .drill-steps h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .drill-steps ol {
+            padding-left: 1.5rem;
+        }
+        
+        .drill-steps ol li {
+            margin-bottom: 0.8rem;
+            position: relative;
+        }
+        
+        .drill-steps ol li::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0.6rem;
+            width: 8px;
+            height: 8px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+        }
+        
+        .drill-meta {
+            display: flex;
+            margin-top: 1.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .drill-meta span {
+            margin-right: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .drill-meta i {
+            margin-right: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        .video-highlight {
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .video-highlight h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-col ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 1rem;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        @media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+    }
+    
+    .nav-links {
+        margin-top: 1rem;
+    }
+    
+    .nav-links li {
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .section-title h2 {
+        font-size: 2rem;
+    }
+    
+    .drill-content {
+        grid-template-columns: 1fr;
+    }
+}
+        
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo"> AI Fitness </div>
+        <div class="tagline">Train With Professional Video Demonstrations</div>
+    </header>
+    
+    <nav>
+        <div class="nav-container">
+            <div class="brand">
+                <a href="#" style="color: white; text-decoration: none; font-weight: bold; font-size: 1.2rem;"> </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#sports">Sports</a></li>
+                <li><a href="#drills">Drills</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Master Sports With Video Training</h1>
+            <p>Watch professional athletes demonstrate proper techniques with our interactive video drills.</p>
+            <a href="#drills" class="btn">Start Watching Videos</a>
+        </div>
+    </section>
+    
+    <div class="container">
+        <section id="sports">
+            <div class="section-title">
+                <h2>Sports Training Programs</h2>
+                <p>Click any sport to view video demonstrations</p>
+            </div>
+            
+            <div class="sports-grid">
+                <!-- Cricket -->
+                <div class="sport-card">
+                    <div class="sport-img">
+                        <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Cricket">
+                    </div>
+                    <div class="sport-content">
+                        <h3>Cricket</h3>
+                        <p>Batting, bowling and fielding video drills</p>
+                        <a href="#cricket-drills" class="btn">Watch Videos</a>
+                    </div>
+                </div>
+                
+                <!-- Football -->
+                <div class="sport-card">
+                    <div class="sport-img">audio
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Football">
+                    </div>
+                    <div class="sport-content">
+                        <h3>Football</h3>
+                        <p>Dribbling, passing and shooting techniques</p>
+                        <a href="#football-drills" class="btn">Watch Videos</a>
+                    </div>
+                </div>
+                
+                <!-- Tennis -->
+                <div class="sport-card">
+                    <div class="sport-img">
+                        <img src="https://images.unsplash.com/photo-1544298621-a28c005444a4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Tennis">
+                    </div>
+                    <div class="sport-content">
+                        <h3>Tennis</h3>
+                        <p>Serve, volley and groundstroke tutorials</p>
+                        <a href="#tennis-drills" class="btn">Watch Videos</a>
+                    </div>
+                </div>
+                
+                <!-- Table Tennis -->
+                <div class="sport-card">
+                    <div class="sport-img">
+                        <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Table Tennis">
+                    </div>
+                    <div class="sport-content">
+                        <h3>Table Tennis</h3>
+                        <p>Forehand, backhand and serve techniques</p>
+                        <a href="#tabletennis-drills" class="btn">Watch Videos</a>
+                    </div>
+                </div>
+                
+                <!-- Badminton -->
+                <div class="sport-card">
+                    <div class="sport-img">
+                        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Badminton">
+                    </div>
+                    <div class="sport-content">
+                        <h3>Badminton</h3>
+                        <p>Smash, drop and footwork drills</p>
+                        <a href="#badminton-drills" class="btn">Watch Videos</a>
+                    </div>
+                </div>
+                
+                <!-- Running -->
+                <div class="sport-card">
+                    <div class="sport-img">
+                        <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Running">
+                    </div>
+                    <div class="sport-content">
+                        <h3>Running</h3>
+                        <p>Form, breathing and endurance training</p>
+                        <a href="#running-drills" class="btn">Watch Videos</a>
+                    </div>
+                </div>
+                
+                <!-- Sprinting -->
+                <div class="sport-card">
+                    <div class="sport-img">
+                        <img src="https://images.unsplash.com/photo-1530137073520-4c13f476b8a4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Sprinting">
+                    </div>
+                    <div class="sport-content">
+                        <h3>Sprinting</h3>
+                        <p>Starting blocks, acceleration and form</p>
+                        <a href="#sprinting-drills" class="btn">Watch Videos</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="drills">
+            <div class="section-title">
+                <h2>Interactive Video Drills</h2>
+                <p>Click play to watch professional demonstrations</p>
+            </div>
+            
+            <!-- Cricket Batting Drill -->
+            <div class="drill-section" id="cricket-drills">
+                <div class="drill-header">
+                    <h3>Cricket: Perfect Straight Drive</h3>
+                    <a href="#" class="drill-download">
+                        <i class="fas fa-file-pdf"></i> Download PDF
+                    </a>
+                </div>
+                
+                <div class="video-highlight">
+                    <h3>Watch Batting Demonstration</h3>
+                    <div class="video-container">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/6Z5qZpG4G6I?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <div class="drill-content">
+                    <div class="drill-steps">
+                        <h4>Key Techniques (0:45 in video):</h4>
+                        <ol>
+                            <li>Proper stance and grip</li>
+                            <li>Weight transfer during swing</li>
+                            <li>Straight bat path</li>
+                            <li>High elbow follow-through</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="drill-steps">
+                        <h4>Practice Routine:</h4>
+                        <ol>
+                            <li>Shadow practice without ball (50 reps)</li>
+                            <li>Soft ball drills (30 reps)</li>
+                            <li>Full speed with bowler (20 reps)</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Football Passing Drill -->
+            <div class="drill-section" id="football-drills">
+                <div class="drill-header">
+                    <h3>Football: Short Passing Accuracy</h3>
+                    <a href="#" class="drill-download">
+                        <i class="fas fa-file-pdf"></i> Download PDF
+                    </a>
+                </div>
+                
+                <div class="video-highlight">
+                    <h3>Watch Passing Demonstration</h3>
+                    <div class="video-container">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/WDmDwiQw6vY?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <div class="drill-content">
+                    <div class="drill-steps">
+                        <h4>Key Techniques (1:10 in video):</h4>
+                        <ol>
+                            <li>Proper plant foot position</li>
+                            <li>Inside foot contact</li>
+                            <li>Follow through to target</li>
+                            <li>Weight distribution</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="drill-steps">
+                        <h4>Practice Routine:</h4>
+                        <ol>
+                            <li>Wall passing (100 reps)</li>
+                            <li>Partner passing (50 reps each)</li>
+                            <li>Moving target drills</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tennis Serve Drill -->
+            <div class="drill-section" id="tennis-drills">
+                <div class="drill-header">
+                    <h3>Tennis: Power Serve Technique</h3>
+                    <a href="#" class="drill-download">
+                        <i class="fas fa-file-pdf"></i> Download PDF
+                    </a>
+                </div>
+                
+                <div class="video-highlight">
+                    <h3>Watch Serve Demonstration</h3>
+                    <div class="video-container">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/elR5Kcy4lXk?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <div class="drill-content">
+                    <div class="drill-steps">
+                        <h4>Key Techniques (1:30 in video):</h4>
+                        <ol>
+                            <li>Consistent ball toss</li>
+                            <li>Proper grip (continental)</li>
+                            <li>Knee bend and push</li>
+                            <li>Full extension at contact</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="drill-steps">
+                        <h4>Practice Routine:</h4>
+                        <ol>
+                            <li>Toss practice (no racket, 50 reps)</li>
+                            <li>Shadow serves (50 reps)</li>
+                            <li>Full serves (100 reps)</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Table Tennis Drill -->
+            <div class="drill-section" id="tabletennis-drills">
+                <div class="drill-header">
+                    <h3>Table Tennis: Forehand Drive</h3>
+                    <a href="#" class="drill-download">
+                        <i class="fas fa-file-pdf"></i> Download PDF
+                    </a>
+                </div>
+                
+                <div class="video-highlight">
+                    <h3>Watch Forehand Demonstration</h3>
+                    <div class="video-container">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/9GgZ5qB1y1E?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <div class="drill-content">
+                    <div class="drill-steps">
+                        <h4>Key Techniques (0:50 in video):</h4>
+                        <ol>
+                            <li>Proper stance and ready position</li>
+                            <li>Backswing and forward swing</li>
+                            <li>Contact point in front of body</li>
+                            <li>Follow through</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="drill-steps">
+                        <h4>Practice Routine:</h4>
+                        <ol>
+                            <li>Multiball training (100 reps)</li>
+                            <li>Partner drills (50 reps each)</li>
+                            <li>Footwork combination drills</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Badminton Drill -->
+            <div class="drill-section" id="badminton-drills">
+                <div class="drill-header">
+                    <h3>Badminton: Overhead Clear</h3>
+                    <a href="#" class="drill-download">
+                        <i class="fas fa-file-pdf"></i> Download PDF
+                    </a>
+                </div>
+                
+                <div class="video-highlight">
+                    <h3>Watch Clear Demonstration</h3>
+                    <div class="video-container">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/1L1G9FcQ9s8?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <div class="drill-content">
+                    <div class="drill-steps">
+                        <h4>Key Techniques (1:15 in video):</h4>
+                        <ol>
+                            <li>Proper grip and ready position</li>
+                            <li>Rotation and weight transfer</li>
+                            <li>Contact point high and in front</li>
+                            <li>Full follow through</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="drill-steps">
+                        <h4>Practice Routine:</h4>
+                        <ol>
+                            <li>Shadow swings (50 reps)</li>
+                            <li>Feeding drills (50 reps)</li>
+                            <li>Full court clears (30 reps)</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="videos">
+            <div class="section-title">
+                <h2>More Training Videos</h2>
+                <p>Additional technique demonstrations</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+                <!-- Running Video -->
+                <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                        <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/_kGESn8ArrU?rel=0&showinfo=0" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div style="padding: 1rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Running: Proper Form</h4>
+                        <p style="color: #666; font-size: 0.9rem;">Techniques for efficient running</p>
+                    </div>
+                </div>
+                
+                <!-- Sprinting Video -->
+                <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                        <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/8l0S_RPULuQ?rel=0&showinfo=0" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div style="padding: 1rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Sprinting: Starting Blocks</h4>
+                        <p style="color: #666; font-size: 0.9rem;">Proper block setup and drive phase</p>
+                    </div>
+                </div>
+                
+                <!-- Tennis Video -->
+                <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                        <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/8Hq0axwWUvI?rel=0&showinfo=0" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div style="padding: 1rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Tennis: Backhand</h4>
+                        <p style="color: #666; font-size: 0.9rem;">One-handed and two-handed techniques</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3> AI Fitness </h3>
+                <p>Professional sports training with video demonstrations from elite athletes.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Training Videos</h3>
+                <ul>
+                    <li><a href="#cricket-drills">Cricket</a></li>
+                    <li><a href="#football-drills">Football</a></li>
+                    <li><a href="#tennis-drills">Tennis</a></li>
+                    <li><a href="#tabletennis-drills">Table Tennis</a></li>
+                    <li><a href="#badminton-drills">Badminton</a></li>
+                    <li><a href="#running-drills">Running</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Training Plans</a></li>
+                    <li><a href="#">Video Library</a></li>
+                    <li><a href="#">Coach Resources</a></li>
+                    <li><a href="#">Practice Drills</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> ronorovazoro56@gmail.com</li>
+                    <li><i class="fas fa-phone"></i> +91 99587 15933 </li>
+                    <li><i class="fas fa-map-marker-alt"> K.R Mangalam University </i> </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 AI Fitness . All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
