@@ -4,9 +4,9 @@ A lightweight, production-ready web-based Human Resource Management System for m
 
 ## 🚀 Live Demo
 
-- **Frontend URL**: [To be deployed on Vercel]
-- **Backend API**: [To be deployed on Render/Railway]
-- **GitHub Repository**: [Your Repository Link]
+- **Frontend URL**: [https://hrms-lite-theta-puce.vercel.app/]
+- **Backend API**: [https://hrms-lite-api-awuf.onrender.com/]
+- **GitHub Repository**: [https://github.com/gautamrao9593/hrms-lite]
 
 ## 📋 Overview
 
